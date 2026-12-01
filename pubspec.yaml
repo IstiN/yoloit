@@ -82,7 +82,7 @@ dependencies:
   media_kit_video: ^2.0.1
   media_kit_libs_video: ^1.0.5
   record: ^7.1.1
-  js_widget_runtime: ^0.4.210
+  js_widget_runtime: 0.4.187
   local_models_sdk:
     path: third_party/flutter_local_models/packages/local_models_sdk
   local_models_flutter:
@@ -114,8 +114,9 @@ dev_dependencies:
 dependency_overrides:
   # MSVC cannot compile quickjs_runtime 0.4.9's GCC/Clang __atomic_* builtins
   # (Windows release build fails); 0.4.8 is the last Windows-green release.
-  # js_widget_runtime 0.4.210 guards its only 0.4.9 symbol with providesSymbol()
-  # so it degrades gracefully. Remove when upstream ships an MSVC-safe 0.4.10.
+  # js_widget_runtime 0.4.187 (constraint ^0.4.0) would otherwise resolve to
+  # the broken 0.4.9. Re-bump js_widget_runtime to >=0.4.210 + drop this
+  # override together, when upstream ships an MSVC-safe quickjs_runtime.
   quickjs_runtime: 0.4.8
   volume_controller:
     path: third_party/volume_controller

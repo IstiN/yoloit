@@ -646,10 +646,10 @@ packages:
     dependency: "direct main"
     description:
       name: js_widget_runtime
-      sha256: "9cd90753620ac9b47e7cf91f3cfc5e0fe5a1146fa79e278805080241aec55598"
+      sha256: "12927fa386be01749fdd9eaf2a1bba74f9accde9d7cae4667dcdd0247849d117"
       url: "https://pub.dev"
     source: hosted
-    version: "0.4.210"
+    version: "0.4.187"
   json_annotation:
     dependency: "direct main"
     description:
