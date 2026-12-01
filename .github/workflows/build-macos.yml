@@ -313,6 +313,7 @@ jobs:
         env:
           SIGNED: ${{ steps.signing.outputs.signed }}
           MACOS_CERTIFICATE_ID: ${{ steps.signing.outputs.identity_name }}
+          MACOS_CERT_SHA1: ${{ steps.signing.outputs.identity_sha1 }}
           VERSION: ${{ needs.version.outputs.version }}
         run: |
           ARCH="${{ matrix.arch }}"
@@ -332,7 +333,7 @@ jobs:
               echo "Stripping extended attributes from resvg..."
               xattr -cr "$RESVG_BIN" 2>/dev/null || true
               echo "Signing resvg binary..."
-              codesign --force --sign "$MACOS_CERTIFICATE_ID" \
+              codesign --force --sign "$MACOS_CERT_SHA1" \
                 --options runtime \
                 --timestamp \
                 "$RESVG_BIN"
@@ -343,14 +344,14 @@ jobs:
                 continue
               fi
               echo "Signing nested binary: $bin"
-              codesign --force --sign "$MACOS_CERTIFICATE_ID" \
+              codesign --force --sign "$MACOS_CERT_SHA1" \
                 --options runtime \
                 --timestamp \
                 "$bin" 2>/dev/null || true
             done
 
             codesign_app() {
-              codesign --force --deep --sign "$MACOS_CERTIFICATE_ID" \
+              codesign --force --deep --sign "$MACOS_CERT_SHA1" \
                 --options runtime \
                 --timestamp \
                 --entitlements macos/Runner/Release.entitlements \
