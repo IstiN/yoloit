@@ -184,7 +184,10 @@ jobs:
         with:
           flutter-version: '3.47.4'
           channel: 'stable'
-          cache: true
+          # cache:false — the post-step SDK cache save wedges the runner
+          # (hangs the whole job after a successful build; SDK is already
+          # persistent on the runner, Setup takes ~5s — zero benefit)
+          cache: false
 
       - name: Configure build PATH
         run: |
