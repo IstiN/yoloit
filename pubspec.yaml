@@ -112,6 +112,11 @@ dev_dependencies:
   build_runner: ^2.15.0
 
 dependency_overrides:
+  # MSVC cannot compile quickjs_runtime 0.4.9's GCC/Clang __atomic_* builtins
+  # (Windows release build fails); 0.4.8 is the last Windows-green release.
+  # js_widget_runtime 0.4.210 guards its only 0.4.9 symbol with providesSymbol()
+  # so it degrades gracefully. Remove when upstream ships an MSVC-safe 0.4.10.
+  quickjs_runtime: 0.4.8
   volume_controller:
     path: third_party/volume_controller
   # Flutter SDK pins below pub latest — override to stay current.
@@ -217,3 +222,4 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+

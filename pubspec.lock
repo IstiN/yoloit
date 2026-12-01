@@ -1111,13 +1111,13 @@ packages:
     source: hosted
     version: "1.5.0"
   quickjs_runtime:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       name: quickjs_runtime
-      sha256: "231e4688362dabe47849b795d57f4071f34c61fc1db477dbc2f0813dbfd96072"
+      sha256: "084797193476482e574576dec5c6d28662b14170fc18685df3cdfdc886268dab"
       url: "https://pub.dev"
     source: hosted
-    version: "0.4.9"
+    version: "0.4.8"
   quiver:
     dependency: transitive
     description:
