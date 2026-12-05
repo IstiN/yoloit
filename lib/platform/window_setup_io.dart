@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:window_manager/legacy.dart'; // window_manager 0.6 moved the 0.5.x API here (deprecated bridge)
+import 'package:window_manager/window_manager.dart';
 
 export 'package:window_manager/window_manager.dart' show WindowListener, windowManager;
 
