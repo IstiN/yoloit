@@ -139,13 +139,12 @@ class _GlobalEnvGroupsSectionState extends State<GlobalEnvGroupsSection> {
   }
 
   Future<void> _importAsNewGroup() async {
-    final path = await FilePicker.pickFiles(
+    // file_picker 13: single-file pickFile(); extension filters via
+    // FileType.custom + allowedExtensions are desktop-only and now live
+    // on the options objects — plain pick is sufficient for .env import.
+    final filePath = (await FilePicker.pickFile(
       dialogTitle: 'Import .env file',
-      allowMultiple: false,
-      type: FileType.custom,
-      allowedExtensions: const ['env', 'txt'],
-    );
-    final filePath = path?.files.single.path;
+    ))?.path;
     if (filePath == null) return;
     final imported = await _service.importEnvFileAsGroup(filePath);
     if (!mounted) return;
@@ -157,12 +156,9 @@ class _GlobalEnvGroupsSectionState extends State<GlobalEnvGroupsSection> {
 
   Future<void> _importIntoGroup(int groupIndex) async {
     if (!PlatformCapabilities.current.has(PlatformCapability.processes)) return;
-    final result = await FilePicker.pickFiles(
+    final filePath = (await FilePicker.pickFile(
       dialogTitle: 'Import .env file',
-      allowMultiple: false,
-      type: FileType.any,
-    );
-    final filePath = result?.files.single.path;
+    ))?.path;
     if (filePath == null) return;
     final group = await _service.importEnvFileAsGroup(filePath);
     if (!mounted) return;

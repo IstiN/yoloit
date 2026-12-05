@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_code_editor/flutter_code_editor.dart';
+import 'package:file_picker_darwin/file_picker_darwin.dart';
+import 'package:file_picker_platform_interface/file_picker_platform_interface.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
@@ -23,6 +25,9 @@ void main() {
   late Directory home;
 
   setUp(() {
+      // file_picker 13 is federated: tests must register the platform
+      // implementation for the channel mocks to receive the calls.
+      FilePickerPlatform.instance = FilePickerDarwin();
     SharedPreferences.setMockInitialValues({});
     FlutterSecureStorage.setMockInitialValues({});
     home = Directory.systemTemp.createTempSync('env_groups_section_test_');

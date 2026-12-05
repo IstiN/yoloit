@@ -7,6 +7,8 @@ import 'package:media_kit/media_kit.dart';
 import 'package:yoloit/features/board/model/board_models.dart';
 import 'package:yoloit/features/board/plugins/board_plugin.dart';
 import 'package:yoloit/features/board/plugins/builtin/playlist_plugin.dart';
+import 'package:file_picker_darwin/file_picker_darwin.dart';
+import 'package:file_picker_platform_interface/file_picker_platform_interface.dart';
 import 'package:yoloit/features/board/ui/board_file_picker.dart';
 
 void main() {
@@ -62,6 +64,9 @@ void main() {
     late _FakePlayer fake;
 
     setUp(() {
+      // file_picker 13 is federated: tests must register the platform
+      // implementation for the channel mocks to receive the calls.
+      FilePickerPlatform.instance = FilePickerDarwin();
       fake = _FakePlayer();
       debugPlaylistPlayerFactory = (_) => fake;
     });

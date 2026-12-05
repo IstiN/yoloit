@@ -4,3 +4,7 @@ MEMORY.revision
 INDEX.md
 .last_maintenance
 .last_deletions
+MEMORY.md
+DELETIONS.md
+MEMORY.clock
+ops.jsonl

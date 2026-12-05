@@ -28,6 +28,9 @@ class _FakeRecordPlatform implements RecordPlatform {
   var disposed = false;
 
   @override
+  Stream<RecordStop> onStopped(String recorderId) => const Stream.empty();
+
+  @override
   Future<void> create(String recorderId) async {}
 
   @override

@@ -103,14 +103,12 @@ class BoardFilePicker {
     required String? initialPath,
     required String title,
   }) async {
-    final result = await native.FilePicker.pickFiles(
+    // file_picker 13: single-file selection moved to pickFile(); the
+    // allowMultiple/withData/withReadStream params were removed.
+    final file = await native.FilePicker.pickFile(
       dialogTitle: title,
       initialDirectory: _nativeInitialDirectory(initialPath),
-      allowMultiple: false,
-      withData: false,
-      withReadStream: false,
     );
-    final file = result?.files.firstOrNull;
     final path = file?.path;
     if (path == null || path.trim().isEmpty) return null;
     return BoardFileSelection(path: path, name: file?.name ?? p.basename(path));
@@ -120,14 +118,13 @@ class BoardFilePicker {
     required String? initialPath,
     required String title,
   }) async {
+    // file_picker 13: pickFiles() returns List<PlatformFile> directly
+    // (multi-select is the default; no FilePickerResult wrapper anymore).
     final result = await native.FilePicker.pickFiles(
       dialogTitle: title,
       initialDirectory: _nativeInitialDirectory(initialPath),
-      allowMultiple: true,
-      withData: false,
-      withReadStream: false,
     );
-    final files = result?.files
+    final files = (result ?? const <native.PlatformFile>[])
         .where((file) => file.path != null && file.path!.trim().isNotEmpty)
         .map(
           (file) => BoardFileSelection(

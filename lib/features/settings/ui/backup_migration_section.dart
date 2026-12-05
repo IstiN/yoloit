@@ -84,11 +84,15 @@ class _BackupMigrationSectionState extends State<BackupMigrationSection> {
   }
 
   Future<void> _onExport() async {
+    // file_picker 13: saveFile() returns Uri? and requires bytes — we
+    // stream the archive to disk after picking, so hand it an empty
+    // placeholder and overwrite at the returned path.
     final picker = widget.pickSavePath ??
-        (name) async => FilePicker.saveFile(
+        (name) async => (await FilePicker.saveFile(
               dialogTitle: 'Save YoLoIT archive',
               fileName: name,
-            );
+              bytes: Uint8List(0),
+            ))?.toFilePath();
     final suggested =
         'yoloit-${Platform.environment['HOSTNAME'] ?? 'archive'}-${DateTime.now().toIso8601String().replaceAll(':', '-').split('.').first}.tar';
     final dest = await picker(suggested);
@@ -126,11 +130,11 @@ class _BackupMigrationSectionState extends State<BackupMigrationSection> {
   Future<String?> _pickArchive() {
     final picker = widget.pickArchivePath ??
         () async {
-          final picked = await FilePicker.pickFiles(
+          // file_picker 13: pickFile() replaces pickFiles() for single picks.
+          final picked = await FilePicker.pickFile(
             dialogTitle: 'Pick YoLoIT archive',
-            type: FileType.any,
           );
-          return picked?.files.single.path;
+          return picked?.path;
         };
     return picker();
   }

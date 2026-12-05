@@ -33,15 +33,10 @@ class ThemeSelectorState extends State<ThemeSelector> {
   void _rebuild() => setState(() {});
 
   Future<void> _importTheme() async {
-    final result = await FilePicker.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['json', 'icls', 'xml'],
-      dialogTitle: 'Import Theme',
-    );
-    if (result == null || result.files.single.path == null) return;
-    final id = await ThemeManager.instance.importThemeFile(
-      result.files.single.path!,
-    );
+    // file_picker 13: pickFile() replaces pickFiles() for single picks.
+    final path = (await FilePicker.pickFile(dialogTitle: 'Import Theme'))?.path;
+    if (path == null) return;
+    final id = await ThemeManager.instance.importThemeFile(path);
     await ThemeManager.instance.setCustomTheme(id);
   }
 

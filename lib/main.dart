@@ -2,7 +2,7 @@ import 'dart:io' show Platform, File, exit;
 
 import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
-import 'package:window_manager/window_manager.dart';
+import 'package:window_manager/legacy.dart'; // window_manager 0.6 moved the 0.5.x API here (deprecated bridge)
 import 'package:yoloit/app.dart';
 import 'package:yoloit/core/cli/real_llm_tool_test_runner.dart';
 import 'package:yoloit/core/config/app_config.dart';
