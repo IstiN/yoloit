@@ -193,6 +193,12 @@ jobs:
         run: |
           echo "/opt/homebrew/bin" >> $GITHUB_PATH
           export PATH="/opt/homebrew/bin:$PATH"
+          # GITHUB_PATH prepends: writing the pinned Flutter LAST puts it
+          # FIRST on PATH, ahead of the homebrew flutter (3.50.0 / Dart 3.14
+          # removed the experimental Isolate.create that nativeapi 0.5.x —
+          # the new window_manager 0.6 dependency — compiles against).
+          echo "$FLUTER_ROOT/bin" >> $GITHUB_PATH
+          export PATH="$FLUTER_ROOT/bin:$PATH"
           flutter --version
 
       - name: Install Rust toolchain
